@@ -267,6 +267,7 @@ function ws() {
   sock.onclose = () => { $("ws").className = "pill"; $("ws").textContent = "prices: reconnecting"; setTimeout(ws, 4000); };
 }
 
+addEventListener("hashchange", () => { if (/k=/.test(location.hash)) location.reload(); });
 let redraw; addEventListener("resize", () => { clearTimeout(redraw); redraw = setTimeout(() => D && (equity(), chart()), 150); });
 setInterval(() => D && (positions(), chart()), 5000);
 setInterval(load, 120000);
