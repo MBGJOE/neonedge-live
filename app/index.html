@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J2GgNtacSzMdEEr1SCKuUzFGOh6JpCjQpazWvc6PGDs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com https://api.kraken.com wss://ws.kraken.com"><meta name="robots" content="noindex,nofollow,noarchive"><title>MBG JOE Bot Terminal</title>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HJT7bw+N6dRgxKy/9Hn6tISdPaELLtXH7s2im+mkbho='; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com https://api.kraken.com wss://ws.kraken.com"><meta name="robots" content="noindex,nofollow,noarchive"><title>MBG JOE Bot Terminal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBG Bots"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -103,10 +103,10 @@ async function open1(url){const r=await fetch(url,{cache:'no-store',referrerPoli
  try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await wk,b.slice(12))))}catch(e){throw'key'}}
 function web(){if(!wd.p||Date.now()-wd.t>60000){wd.t=Date.now();wd.p=(async()=>{const q='?t='+Math.floor(Date.now()/60000),none=e=>{if(e==='key'){lockUp('Open it with the private code from your Mac.');throw e}return null};
   const[a,c]=await Promise.all([open1('https://raw.githubusercontent.com/MBGJOE/neonedge-live/feed/m'+q).catch(none),open1('c'+q).catch(none)]);if(!a&&!c)throw 0;return{a,c}})();wd.p.catch(()=>{wd.t=0})}return wd.p}
-async function api(path){if(!WEB)return(await fetch(BASE+path)).json();const{a,c}=await web(),age=a?Date.now()-new Date(a.made):1e12,off=age>20*6e4;
+async function api(path){if(!WEB)return(await fetch(BASE+path)).json();const{a,c}=await web(),age=a?Date.now()-new Date(a.made):1e12,gh=a&&a.src==='github',off=gh||age>20*6e4;
  if(path==='/api/quotes')return a?a.quotes:[];
- if(path==='/api/status'){if(!a)throw 0;const s=structuredClone(a.status);s.at=hm(a.made);s.web=off?'Mac off, last seen '+ago(a.made)+' ago':'updated '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago');if(off){s.runner='offline';s.route='';s.bots.forEach(b=>b.active=false)}return s}
- const m=a?structuredClone(a.money):{accounts:[]};if(c&&(!m.checked||new Date(c.checked)>new Date(m.checked))){const p=m.accounts.find(x=>x.name==='PULSE');Object.assign(m,c);if(p)m.accounts.splice(1,0,p)}if(off&&a)m.old='PULSE is paused while the Mac is off. Its numbers are from '+ago(a.made)+' ago.';return m}
+ if(path==='/api/status'){if(!a)throw 0;const s=structuredClone(a.status);s.at=hm(a.made);s.web=gh?'Mac off, GitHub is running it, updated '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago'):off?'Mac off, last seen '+ago(a.made)+' ago':'updated '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago');if(off){s.runner='offline';if(!gh){s.route='';s.bots.forEach(b=>b.active=false)}}return s}
+ const m=a?structuredClone(a.money):{accounts:[]};if(c&&(!m.checked||new Date(c.checked)>new Date(m.checked))){const p=m.accounts.find(x=>x.name==='PULSE');Object.assign(m,c);if(p)m.accounts.splice(1,0,p)}if(off&&a)m.old='The Mac is off. GitHub keeps the bots going. Paper numbers are from '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago')+'.';return m}
 
 let S={bots:[],log:[]},Q=[];
 const hex=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]},rgba=(h,a)=>{const c=hex(h);return`rgba(${c[0]*255|0},${c[1]*255|0},${c[2]*255|0},${a})`};
