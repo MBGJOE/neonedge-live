@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3H33wvS4KxB3Q5xPwC17GkI9nTDLcfyBcLnmH/FkOxk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com https://api.kraken.com wss://ws.kraken.com"><meta name="robots" content="noindex,nofollow,noarchive"><title>MBG JOE Bot Terminal</title>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9LkM17roRwcyE5M0EmelL8mFln7AQzLmPeiVf61/pBw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src 'self' https://raw.githubusercontent.com https://api.kraken.com wss://ws.kraken.com"><meta name="robots" content="noindex,nofollow,noarchive"><title>MBG JOE Bot Terminal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MBG Bots"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -64,11 +64,11 @@ body.phone #sw,body.phone #clipb,body.phone #phoneb,body.phone #show{display:non
 @media(max-width:760px){#stage{height:78vh;min-height:560px}#mode{bottom:2px!important;font-size:10px}#syms{right:7px;top:6px;gap:3px}.syms button{padding:3px 5px;font-size:10px}.kv b{font-size:14px}}
 /* next trades */
 #wfind{flex:1;min-width:84px;background:#0b0d10;color:var(--txt);border:1px solid var(--ln);border-radius:3px;padding:2px 7px;font:inherit}#wfind:focus{outline:1px solid var(--c)}
-#wtabs{padding:6px 9px;gap:3px;flex-wrap:wrap}#wrows{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#2f353e transparent}
+#wtabs,#stabs{padding:6px 9px;gap:3px;flex-wrap:wrap}#wrows,#srows{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#2f353e transparent}
 .wr{display:grid;grid-template-columns:7px 74px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;border-top:1px solid #171a1f;padding:4px 9px;text-align:left}.wr:hover{background:#171a1f}.wr i{width:7px;height:7px;border-radius:50%}.wr b{white-space:nowrap}.wr span{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wr em{font-style:normal;font-weight:600;white-space:nowrap}
 .tabs{display:flex;gap:10px}.tabs button{border:0;padding:0;color:var(--dim);font-weight:600}.tabs button.on{color:var(--txt)}
 #wd{max-width:560px;width:92vw}#wdc{width:100%;height:170px;display:block;margin:4px 0 12px}
-@media(max-width:760px){#wfind{font-size:16px;padding:6px 9px}#wp{order:-1}#teamp{order:0!important}#wrows{max-height:460px}.wr{min-height:42px;font-size:12px;grid-template-columns:9px 78px minmax(0,1fr) auto}.wr span{white-space:normal;line-height:1.3}}
+@media(max-width:760px){#wfind{font-size:16px;padding:6px 9px}#wp{order:-1}#teamp{order:0!important}#wrows,#srows{max-height:460px}#nb1,#nb2{padding:6px 0;font-size:12px}.wr{min-height:42px;font-size:12px;grid-template-columns:9px 78px minmax(0,1fr) auto}.wr span{white-space:normal;line-height:1.3}}
 #hideb{border:1px solid var(--ln);border-radius:3px;padding:2px 7px;font-size:9.5px;letter-spacing:0}#hideb:hover{border-color:#59616d;color:var(--txt)}body.nobal #mnote{display:none}body.nobal #mrows .up,body.nobal #mrows .dn{color:var(--txt)}
 @media(max-width:760px){#hideb{padding:6px 11px;font-size:11px}}
 </style></head><body>
@@ -88,7 +88,7 @@ body.phone #sw,body.phone #clipb,body.phone #phoneb,body.phone #show{display:non
   <div id="ttl"><span id="ttt">LIQUIDITY SURFACE</span><small>live Kraken order book, how much is waiting at each price, last 20 seconds</small></div><div class="syms" id="syms"></div><div id="mode"></div><div id="hint">Drag to turn, scroll to zoom, click a bot to open its last run</div></div>
  <div class="p" id="teamp"><div class="ph">AI TEAM <span id="tchk">loading</span></div><div class="tw"><div id="trows"></div><div id="tsafe"></div></div></div>
  <div class="col rt">
-  <div class="p" id="wp" style="flex:2.3"><div class="ph">NEXT TRADES <span id="wchk">loading</span></div><div class="syms" id="wtabs"></div><div id="wrows"></div></div>
+  <div class="p" id="wp" style="flex:2.3"><div class="ph"><div class="tabs"><button id="nb1" class="on">NEXT TRADES</button><button id="nb2">SMART MONEY</button></div><span id="wchk">loading</span><span id="schk" style="display:none">loading</span></div><div class="syms" id="wtabs"></div><div id="wrows"></div><div class="syms" id="stabs" style="display:none"></div><div id="srows" style="display:none"></div></div>
   <div class="p" style="flex:1.15"><div class="ph"><div id="cT">1 MINUTE CANDLES</div><span>bands · 20 average</span></div><div class="cv"><canvas id="c_cand"></canvas></div></div>
   <div class="p" style="flex:1"><div class="ph">TRADE BURSTS <span>Hawkes style decay · buys up, sells down</span></div><div class="cv"><canvas id="c_haw"></canvas></div></div>
   <div style="flex:1;display:flex;gap:6px;min-height:0"><div class="p" style="flex:1.2"><div class="ph">PHASE PORTRAIT</div><div class="cv"><canvas id="c_ph"></canvas></div></div><div class="p" style="flex:1"><div class="ph">IMPACT + LINKS</div><div class="cv"><canvas id="c_ky"></canvas></div></div></div>
@@ -131,6 +131,7 @@ async function api(path){if(!WEB)return(await fetch(BASE+path)).json();const{a,c
  if(path==='/api/quotes')return a?a.quotes:[];
  if(path==='/api/status'){if(!a)throw 0;const s=structuredClone(a.status);s.at=hm(a.made);s.web=gh?'Mac off, GitHub is running it, updated '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago'):off?'Mac off, last seen '+ago(a.made)+' ago':'updated '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago');if(off){s.runner='offline';if(!gh){s.route='';s.bots.forEach(b=>b.active=false)}}return s}
  if(path==='/api/waiting'){if(!a||!a.waiting)throw 0;return a.waiting}
+ if(path==='/api/smart'){if(!a||!a.smart)throw 0;return a.smart}
  if(path==='/api/team'){if(!a||!a.team)throw 0;return a.team}
  const m=a?structuredClone(a.money):{accounts:[]};if(c&&(!m.checked||new Date(c.checked)>new Date(m.checked))){const p=m.accounts.find(x=>x.name==='PULSE');Object.assign(m,c);if(p)m.accounts.splice(1,0,p)}if(off&&a)m.old='The Mac is off. GitHub keeps the bots going. Paper numbers are from '+ago(a.made).replace(/^(?!now)(.*)$/,'$1 ago')+'.';return m}
 
@@ -324,6 +325,14 @@ function wrender(){if(!WT)return;const L=$('wrows');L.textContent='';$('wchk').t
  if(!rows.length)L.append(Object.assign(document.createElement('div'),{className:'pb',textContent:wq?'Not in the last scan, or not close to a trigger':'Nothing here yet'}))}
 Object.keys(WN).forEach(k=>{const b=document.createElement('button');b.textContent=WN[k];b.className=k===wtab?'on':'';b.onclick=()=>{wtab=k;[...$('wtabs').children].forEach(q=>q.className=q===b?'on':'');wrender()};$('wtabs').append(b)});{const q=document.createElement('input');q.id='wfind';q.placeholder='Find a ticker';q.setAttribute('aria-label','Find a ticker');q.oninput=()=>{wq=q.value.trim().toUpperCase();wrender()};q.onkeydown=e=>e.stopPropagation();$('wtabs').append(q)}
 async function pollW(){try{WT=await api('/api/waiting');wrender()}catch(e){if(!WT)$('wchk').textContent='first scan is on its way'}}pollW();setInterval(pollW,60000);$('wdx').onclick=()=>$('wd').close();
+// smart money: what insiders, funds and Congress reported. Owner only. Text is only ever added as text
+let SM=null,stab='all';const SN={all:'ALL',both:'INSIDERS + CONGRESS',news:'NEWS',buy:'INSIDERS BUYING',sell:'INSIDERS SELLING',congress:'CONGRESS',stake:'5% STAKES',fund:'BIG FUNDS',video:'VIDEOS'},SW={up:['BULLISH','var(--g)'],down:['BEARISH','var(--r)'],mix:['READ IT','var(--y)'],both:['BOTH','var(--c)']},SC={news:'var(--c)',both:'var(--c)',buy:'var(--g)',sell:'var(--r)',congress:'var(--v)',stake:'var(--y)',fund:'#8aa6c4',video:'#59616d'},sday=s=>new Date(s+'T12:00').toLocaleDateString([],{month:'short',day:'numeric'});
+function srender(){if(!SM)return;const L=$('srows');L.textContent='';$('schk').textContent='tap one for details · '+old(SM.at);const R=SM.rows.filter(r=>stab==='all'||r.k===stab);
+ R.forEach(r=>{const b=el('button','wr'),i=el('i');i.style.background=SC[r.k];const u=r.up||[],dn=r.down||[],w=SW[r.k!=='news'?r.l:u.length&&dn.length?'both':u.length?'up':dn.length?'down':'mix'],m=el('em','',(w?w[0]+' · ':'')+sday(r.d));if(w)m.style.color=w[1];b.append(i,el('b','',r.n),el('span','',r.k==='news'?r.t[0].toUpperCase()+r.t.slice(1)+(u.length?' \u{1F7E2} '+u.slice(0,3).join(', '):'')+(dn.length?' \u{1F534} '+dn.slice(0,3).join(', '):''):r.t),m);b.onclick=()=>{$('tdh').textContent=r.k==='news'?'News: '+r.t:r.n+' · '+SN[r.k].toLowerCase();$('tdt').textContent=(w&&r.k!=='news'?'Leans '+w[0].toLowerCase().replace('read it','either way, read it first')+(r.k==='congress'||r.k==='video'||r.l==='mix'?'':' for '+r.n)+'\n':'')+r.t+'\nPublic since '+sday(r.d)+'\n\n'+r.x.replace('\nA lean is the usual read, not a signal.','').replace(' A lean is the usual read, not a signal.','')+'\n\nA lean is the usual read, not a signal. Following these did not reliably beat the S&P 500 in our tests.';$('td').showModal();$('tdt').scrollTop=0};L.append(b)});
+ if(!R.length)L.append(el('div','pb','Nothing new here right now'))}
+Object.keys(SN).forEach(k=>{const b=el('button',k===stab?'on':'',SN[k]);b.onclick=()=>{stab=k;[...$('stabs').children].forEach(q=>q.className=q===b?'on':'');srender()};$('stabs').append(b)});
+async function pollS(){try{SM=await api('/api/smart');if(!SM.rows)throw 0;srender()}catch(e){if(!SM||!SM.rows)$('schk').textContent='first report is on its way'}}pollS();setInterval(pollS,120000);
+const ntab=v=>{['wtabs','wrows','wchk'].forEach(k=>$(k).style.display=v?'none':'');['stabs','srows','schk'].forEach(k=>$(k).style.display=v?'':'none');$('nb1').className=v?'':'on';$('nb2').className=v?'on':''};$('nb1').onclick=()=>ntab(0);$('nb2').onclick=()=>ntab(1);
 const ltab=v=>{$('agents').style.display=v?'none':'';$('feed').style.display=v?'':'none';$('tb1').className=v?'':'on';$('tb2').className=v?'on':''};$('tb1').onclick=()=>ltab(0);$('tb2').onclick=()=>ltab(1);
 // balance switch: this screen only, remembered on this device
 let nobal=false;try{nobal=localStorage.getItem('nobal')==='1'}catch(e){}
